@@ -27,7 +27,8 @@ data "aws_msk_cluster" "default" {
 
 # Configure Malka
 module "malka" {
-  source = "github.com/miere/malka-terraform-module?ref=v0.1.0"
+  source  = "miere/malka/aws"
+  version = "0.2.0"
 
   configuration = [{
     topic_name = "topic",
@@ -53,17 +54,11 @@ expects a few parameters (mostly infrastructure resources):
 In all cases, we explicitly fetched a reference to the required resources to avoid mistakes.
 
 ## Module Parameters
-|Variable|Description|Required|
-|:-|:-|:-:|
-|kafka_brokers|A list of strings containing a Kafka Broker URL. It compatible with terraform `bootstrap_brokers` variable, accepting entries which content is a comma-separated list of URLs.|`true`|
-|subnet_ids|A list of subnet IDs|`true`|
-|vpc_id|The VPC ID|`true`|
-|name|The cluster name prefix. Default: `malka`.|`false`|
-|environment|The cluster name suffix. Default: `production`|`false`|
-|configuration|A list of Malka configuration. More about its attributes above.|`true`|
+All module parameters are automatically documented by Hashicorp Terraform Registry once a new
+version of this module is released. Please head to [this page](https://registry.terraform.io/modules/miere/malka/aws/latest?tab=inputs) for further details.
 
 ### Malka configuration
-This section documents how the Malka consumer will behave internally.
+This section documents the `configuration` block. It defines how the Malka consumer will behave internally.
 
 Each function target available on each _Malka configuration entry_ implies a new consumer group being internally deployed inside the Malka consumer. In practice, if you have two configurations with two target functions each we will end up with active 4 consumer groups.
 
