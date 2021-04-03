@@ -37,7 +37,12 @@ module "malka" {
     target_functions = local.target_functions
   }]
 
+  # Uncomment in case of Kafka cluster configured with TLS
+  # kafka_brokers = [data.aws_msk_cluster.default.bootstrap_brokers_tls]
+  # kafka_security_protocol = "plaintext"
+
   kafka_brokers = [data.aws_msk_cluster.default.bootstrap_brokers]
+  kafka_security_protocol = "plaintext"
 
   subnet_ids = data.aws_subnet_ids.default.ids
   vpc_id = data.aws_vpc.default.id
