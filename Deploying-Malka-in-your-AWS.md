@@ -5,9 +5,6 @@ Below is the bare minimal terraform script needed to deploy Malka into your AWS 
 locals {
   aws_region = "us-east-1"
   kafka_cluster_name = "my_kafka_cluster"
-  target_functions = [
-    "my_lambda_function"
-  ]
 
   # The Malka JSON configuration
   malka_conf = [{
