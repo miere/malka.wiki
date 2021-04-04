@@ -1,13 +1,19 @@
 Below is the bare minimal terraform script needed to deploy Malka into your AWS account.
 
 ```terraform
-# Configuration that can be turned into input variables
+# Main configuration. Some of them could be turned into input variables.
 locals {
   aws_region = "us-east-1"
   kafka_cluster_name = "my_kafka_cluster"
   target_functions = [
     "my_lambda_function"
   ]
+
+  # The Malka JSON configuration
+  malka_conf = [{
+    topic_name = "topic",
+    target_functions = ["user_deleted"]
+  }]
 }
 
 # Configure AWS provider
