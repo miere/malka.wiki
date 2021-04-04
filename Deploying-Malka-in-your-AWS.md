@@ -57,7 +57,7 @@ module "malka" {
 
 ## Overview
 As we could notice in the above configuration, our [malta-terraform-module](https://github.com/miere/malka-terraform-module)
-expects a few parameters (mostly infrastructure resources):
+on a few infrastructure resources (aside from [Malka's JSON configuration](https://github.com/miere/malka/wiki/How-Malka's-Consumes-Messages%3F#the-json-configuration-structure)):
 - The Id of the VPC we expect to deploy Malka
 - The subnets IDs (from this VPC)
 - The Kafka Broker URLs
@@ -68,3 +68,4 @@ In all cases, we explicitly fetched a reference to the required resources to avo
 All module parameters are automatically documented by Hashicorp Terraform Registry once a new
 version of this module is released. Please head to [this page](https://registry.terraform.io/modules/miere/malka/aws/latest?tab=inputs) for further details.
 
+One of the parameters refers to Malka's JSON configuration file. You can find further details [here](https://github.com/miere/malka/wiki/How-Malka's-Consumes-Messages%3F#the-json-configuration-structure).
